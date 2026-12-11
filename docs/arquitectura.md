@@ -1,5 +1,7 @@
 # Arquitectura
 
+[English version](architecture.md)
+
 App de una sola página (React + Vite) que habla directo con Firebase. No hay servidor propio.
 
 ## Carpetas

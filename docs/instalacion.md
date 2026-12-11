@@ -1,5 +1,7 @@
 # Instalación
 
+[English version](installation.md)
+
 ## 1. Proyecto de Firebase
 
 1. Crear un proyecto en la [consola de Firebase](https://console.firebase.google.com/).

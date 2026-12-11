@@ -2,50 +2,52 @@
 
 [![CI](https://github.com/NovaDomusBIM/oficina-tecnica/actions/workflows/ci.yml/badge.svg)](https://github.com/NovaDomusBIM/oficina-tecnica/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-App web para la **oficina técnica de una constructora o un estudio de arquitectura**: registra las horas del equipo y sigue la producción BIM de cada obra (planos, revisiones, impresiones, avance, cómputos y planificación).
+A web app for the **technical office of a construction company or an architecture studio**: it tracks the team's hours and follows each project's BIM production (drawings, revisions, prints, progress, quantity take-offs and planning). The interface is in Spanish.
 
-[English version](README.en.md)
+[Versión en español](README.es.md)
 
-## Qué hace
+## What it does
 
-**Horas**
-- Timer por obra, disciplina y área (modelado, documentación, cómputos), con descuento de almuerzo.
-- Historial, calendario con feriados y días no laborables, métricas de horas por m² y comparación entre obras.
-- Reportes y vistas ejecutivas armables, con exportación a PDF y Excel.
+**Hours**
+- Timer by project, discipline and area (modeling, documentation, take-offs), with a lunch break deducted.
+- History, a calendar with holidays and non-working days, hours per m² and project comparison.
+- Configurable reports and executive views, with PDF and Excel export.
 
-**Producción BIM**
-- Registro de planos con código `obra-rubro-subrubro-número` (por ejemplo `10-ARQ-PA-05`), revisiones y estado de emisión. Los rubros y subrubros se editan desde la pantalla **Maestro**.
-- Carga de una carpeta de PDFs publicados: detecta revisiones nuevas y arma el lote para actualizar el registro.
-- Control de impresiones (qué se imprimió, quién lo recibió, qué está vigente).
-- Avance de modelado y documentación por sistema, cómputos y presupuesto por rubro.
-- Planificación de tareas a 4 semanas, planificación contra horas reales, restricciones e informe mensual.
+**BIM production**
+- Drawing register with codes `project-trade-subtrade-number` (for example `10-ARQ-PA-05`), revisions and issue status. Trades and sub-trades are edited in the **Maestro** screen.
+- Loading a folder of issued PDFs: it detects new revisions and builds the batch that updates the register.
+- Print control (what was printed, who received it, what is current).
+- Modeling and documentation progress by system, take-offs and budget status by item.
+- 4-week look-ahead planning, planned vs. actual hours, constraints and a monthly report.
 
-**Usuarios**: administrador, usuario y visor.
+**Users**: admin, user and viewer.
 
-## Probarla sin instalar nada de Firebase
+## Try it without setting up Firebase
 
 ```bash
 npm ci
 npm run demo
 ```
 
-Abre la app con una base en memoria y datos inventados. Abajo hay una barra para verla como cada rol. Nada de lo que cargues se guarda.
+This opens the app with an in-memory database and invented data. A bar at the bottom lets you view it as each role. Nothing you enter is saved.
 
-## Instalarla
+## Install it
 
-Ver [docs/instalacion.md](docs/instalacion.md). En resumen: un proyecto de Firebase (Firestore y Authentication), un archivo `.env.local` con su configuración, las reglas de `firestore.rules` con los emails de la oficina, y un hosting estático (por ejemplo Vercel).
+See [docs/installation.md](docs/installation.md). In short: a Firebase project (Firestore and Authentication), a `.env.local` file with its configuration, the rules in `firestore.rules` with your office's emails, and static hosting (Vercel, for example).
 
-## Desarrollo
+## Development
 
 ```bash
-npm run dev          # app real (necesita .env.local)
-npm run demo         # app con datos inventados
-npm test             # pruebas de la carga de publicados
-npm run build        # build de producción en dist/
+npm run dev          # real app (needs .env.local)
+npm run demo         # app with invented data
+npm test             # tests for loading issued PDFs
+npm run build        # production build in dist/
 ```
 
-Stack: React 18, Vite, Zustand, React Router, Firebase (Firestore y Auth), Recharts, react-grid-layout, jsPDF y SheetJS.
+How it is built: [docs/architecture.md](docs/architecture.md).
 
-## Licencia
+Stack: React 18, Vite, Zustand, React Router, Firebase (Firestore and Auth), Recharts, react-grid-layout, jsPDF and SheetJS.
+
+## License
 
 [MIT](LICENSE).
