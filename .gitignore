@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-stub
+dist-demo
+.env
+.env.local
+*.pdf
+*.xlsx

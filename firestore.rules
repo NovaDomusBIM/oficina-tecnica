@@ -1,0 +1,60 @@
+rules_version = '2';
+
+// ═══════════════════════════════════════════════════════════════════════════
+//  Reglas de Firestore — Oficina Técnica
+//  Pegar en: Firebase Console > Firestore Database > pestaña "Reglas".
+//
+//  Solo entran las cuentas de email/contraseña que estén en la lista de
+//  cuentas() de abajo. Tener usuario en Firebase Authentication NO alcanza:
+//  así una cuenta creada desde afuera con la configuración pública no lee ni
+//  escribe nada. Cuenta nueva de la oficina = agregarla a la lista y publicar.
+//
+//  Todo lo que no está nombrado acá queda bloqueado por el match final.
+//  Si se agrega una colección nueva a la app, hay que sumarla acá.
+// ═══════════════════════════════════════════════════════════════════════════
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function cuentas() {
+      // Emails en minúsculas de las personas de la oficina.
+      return [
+        'admin@tu-empresa.com'
+      ];
+    }
+    function cuentaOT() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'password'
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() in cuentas();
+    }
+
+    // Producción BIM (prefijo ndprod_)
+    match /ndprod_actividad/{id}     { allow read, write: if cuentaOT(); }
+    match /ndprod_avance/{id}        { allow read, write: if cuentaOT(); }
+    match /ndprod_catalogo/{id}      { allow read, write: if cuentaOT(); }
+    match /ndprod_impresiones/{id}   { allow read, write: if cuentaOT(); }
+    match /ndprod_maestro/{id}       { allow read, write: if cuentaOT(); }
+    match /ndprod_personas/{id}      { allow read, write: if cuentaOT(); }
+    match /ndprod_plan/{id}          { allow read, write: if cuentaOT(); }
+    match /ndprod_planos/{id}        { allow read, write: if cuentaOT(); }
+    match /ndprod_restricciones/{id} { allow read, write: if cuentaOT(); }
+    match /ndprod_revisiones/{id}    { allow read, write: if cuentaOT(); }
+    match /ndprod_snapshots/{id}     { allow read, write: if cuentaOT(); }
+    match /ndprod_tareas/{id}        { allow read, write: if cuentaOT(); }
+
+    // Registro de horas
+    match /areas/{id}             { allow read, write: if cuentaOT(); }
+    match /config/{id}            { allow read, write: if cuentaOT(); }
+    match /disciplinas/{id}       { allow read, write: if cuentaOT(); }
+    match /proyectos/{id}         { allow read, write: if cuentaOT(); }
+    match /registros/{id}         { allow read, write: if cuentaOT(); }
+    match /tiempoLibre/{id}       { allow read, write: if cuentaOT(); }
+    match /usuarios/{id}          { allow read, write: if cuentaOT(); }
+    match /vistas_ejecutivas/{id} { allow read, write: if cuentaOT(); }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

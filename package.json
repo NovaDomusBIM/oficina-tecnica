@@ -1,0 +1,36 @@
+{
+  "name": "oficina-tecnica",
+  "version": "6.61.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "demo": "vite --config demo/vite.demo.config.js",
+    "build:demo": "vite build --config demo/vite.demo.config.js",
+    "test": "node test/publicados.test.mjs",
+    "test:publicados": "node test/publicados.test.mjs",
+    "test:build": "vite build --config test/vite.stub.config.js",
+    "test:pantallas": "npm run test:build && node test/run.mjs"
+  },
+  "dependencies": {
+    "date-fns": "^3.6.0",
+    "firebase": "^12.13.0",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^0.447.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-grid-layout": "^2.2.3",
+    "react-router-dom": "^6.26.0",
+    "recharts": "^3.8.1",
+    "xlsx": "^0.18.5",
+    "zustand": "^4.5.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.8"
+  },
+  "license": "MIT",
+  "description": "App web para una oficina técnica de arquitectura y construcción: registro de horas y producción BIM (planos, revisiones, impresiones, avance, cómputos y planificación)."
+}
